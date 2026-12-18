@@ -18,23 +18,20 @@ function BoardDisplay() {
 
     const readyToStart = gameStatus === GameStatus.READY_TO_START;
 
-    const BoardComponent = () => {
-        return (
-            board &&
-            board.map((row, i) => (
-                <div className="row" key={i}>
-                    {row.map((col, j) => {
-                        const index = i * numberOfColumns + j;
-                        return (
-                            <button className="cell" key={index} onClick={() => handleClick(i, j)}>
-                                {board[i][j]}
-                            </button>
-                        );
-                    })}
-                </div>
-            ))
-        );
-    };
+    const boardRows =
+        board &&
+        board.map((row, i) => (
+            <div className="row" key={i}>
+                {row.map((col, j) => {
+                    const index = i * numberOfColumns + j;
+                    return (
+                        <button className="cell" key={index} onClick={() => handleClick(i, j)}>
+                            {board[i][j]}
+                        </button>
+                    );
+                })}
+            </div>
+        ));
 
     return (
         <>
@@ -42,7 +39,7 @@ function BoardDisplay() {
                 <p>{inGameStatus}</p>
             </div>
             <div>
-                <BoardComponent />
+                {boardRows}
             </div>
             {opponentName && (
                 <div className="game-status">
