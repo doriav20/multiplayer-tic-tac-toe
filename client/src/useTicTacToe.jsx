@@ -11,7 +11,6 @@ export const GameStatus = Object.freeze({
 
 export const InGameStatus = Object.freeze({
     YOUR_TURN: 'Your turn',
-    // eslint-disable-next-line quotes
     OPPONENT_TURN: "Opponent's turn",
     YOU_WON: 'You Won!',
     YOU_LOST: 'You Lost :(',
@@ -114,7 +113,7 @@ function useTicTacToe() {
             socket.off('board_updated');
             socket.off('opponent_disconnected');
         };
-    }, [socket]);
+    }, []);
 
     return { board, handleClick, numberOfRows, numberOfColumns, startGame, gameStatus, inGameStatus, opponentName};
 }
